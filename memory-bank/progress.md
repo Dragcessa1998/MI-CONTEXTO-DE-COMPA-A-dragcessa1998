@@ -63,3 +63,5 @@
 - _Ya hecho por el agente:_ `main` unificado con el proyecto completo (Hitos 0-5 + integración + vista de procesos); no es necesario mergear los PRs salvo que la plataforma lo pida.
 
 Relacionado: [[projectbrief]] · [[techContext]]
+
+- **Proveedores y contratos (26/12/2026)** ✅ en código y pruebas — `data/pipelines/supplier_contracts`, API `/api/supplier-contracts` y cron de avisos. Supervisor LangGraph con especialistas de precios y contratos; doble aprobación por encima de 150.000 EUR. Pendiente: servicio de correo real. Ver `docs/agent/supplier-contracts/README.md`.

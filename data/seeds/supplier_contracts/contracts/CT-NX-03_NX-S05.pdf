@@ -1,0 +1,65 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 422 >>
+stream
+BT /F1 10 Tf 14 TL 56 780 Td
+(SERVICE AGREEMENT CT-NX-03 between Nexova and VoxCloud Contact \(fictitious document\)) Tj T*
+() Tj T*
+(Clause 1. Purpose. Cloud telephony seats for the support service.) Tj T*
+() Tj T*
+(Clause 2. Expiry. This agreement expires on January 30, 2028.) Tj T*
+() Tj T*
+(Clause 3. Renewal and notice. Non-renewal must be notified at least 90 days before the) Tj T*
+(expiry date.) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 586 >>
+stream
+BT /F1 10 Tf 14 TL 56 780 Td
+(Clause 4. Price revision. Prices may be revised once a year in line with the United States) Tj T*
+(Consumer Price Index, up to a maximum of 4%.) Tj T*
+() Tj T*
+(Clause 5. Early termination. The customer may terminate early with a penalty of 50% of the) Tj T*
+(remaining fees.) Tj T*
+() Tj T*
+(Clause 6. Estimated annual value. USD 34,200.) Tj T*
+() Tj T*
+(Clause 7. Billing and contact. Payment to account number 000123456789, routing number) Tj T*
+(021000021. Contact: Daniel Whitmore, daniel.whitmore@voxcloud.example, +1 305 555 0142.) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000344 00000 n 
+0000000817 00000 n 
+0000000943 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1580
+%%EOF
