@@ -1,22 +1,70 @@
 [project]
 name = "nexova-supplier-api"
-version = "1.0.0"
-description = "Supplier Directory de Nexova — Lightweight Storage API (FastAPI + TinyDB + Pydantic)"
+version = "3.0.0"
+description = "API Nexova: operaciones en TinyDB y recepción RFP persistida en PostgreSQL"
 requires-python = ">=3.11"
 dependencies = [
+    "email-validator>=2.2",
     "fastapi>=0.115",
+    "libpass[bcrypt]>=1.9",
+    "nexova-shared",
+    "PyJWT>=2.11,<3",
+    "python-multipart>=0.0.20",
     "uvicorn>=0.32",
     "tinydb>=4.8",
     "pydantic>=2.9",
+    "openai>=2.0,<3",
+    "qdrant-client>=1.15,<2",
+    "langgraph>=1.0,<2",
+    "pypdf>=5,<7",
+    "psycopg[binary]>=3.2,<4",
+    "langgraph-checkpoint-sqlite>=3,<4",
+    "starlette>=1.3.1,<2",
+    "mcp[cli]>=1.20,<2",
+    "mcpauth==0.2.0b1",
+    "langchain-mcp-adapters>=0.2,<1",
+    "nexova-pipelines",
+    "nexova-reporting",
+    "nexova-telemetry",
+    "celery[redis]>=5.5,<6",
+    "flower>=2.0,<3",
+    "psycopg2-binary>=2.9",
+    "sqlmodel>=0.0.24",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27,<1",
+    "pytest>=9.0.3,<10",
+    "pytest-cov>=6,<7",
 ]
 
 [project.scripts]
 seed = "seed:main"
+seed-inventory = "inventory_seed:main"
+
+[tool.uv.sources]
+nexova-shared = { path = "../../packages/shared", editable = true }
+nexova-pipelines = { path = "../../data/pipelines", editable = true }
+nexova-reporting = { path = "../reporting", editable = true }
+nexova-telemetry = { path = "../telemetry", editable = true }
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["main", "models", "database", "seed"]
-packages = ["routes"]
+py-modules = ["main", "auth_models", "auth_service", "email_service", "security", "models", "database", "seed", "rfp_repository", "rate_limit", "app_security", "ttl_cache", "inventory_models", "schemas", "inventory_seed"]
+packages = ["agent", "routes"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["auth_service", "security", "routes.auth", "routes.users"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

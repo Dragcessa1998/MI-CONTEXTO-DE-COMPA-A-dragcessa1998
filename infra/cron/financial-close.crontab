@@ -1,0 +1,3 @@
+CRON_TZ=Europe/Madrid
+# Cada día a las 06:00 de Valencia. El script solo actúa desde el tercer día hábil y no repite un cierre.
+0 6 * * * cd /workspace && /usr/local/bin/python scripts/financial_close.py >> /var/log/nexova-financial-close.log 2>&1

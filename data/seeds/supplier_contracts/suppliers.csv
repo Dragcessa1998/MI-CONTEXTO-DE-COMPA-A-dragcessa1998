@@ -1,0 +1,9 @@
+supplier_id,name,country,category,currency
+NX-S01,JobReach Pro,España,Plataforma de búsqueda de candidatos,EUR
+NX-S02,TalentPool Network,España,Plataforma de búsqueda de candidatos,EUR
+NX-S03,AssessPro,España,Evaluación psicométrica,EUR
+NX-S04,MindMetrics,España,Evaluación psicométrica,EUR
+NX-S05,VoxCloud Contact,Estados Unidos,Telefonía para soporte,USD
+NX-S06,RingStack,Estados Unidos,Telefonía para soporte,USD
+NX-S07,Espacios Turia,España,Salas de formación,EUR
+NX-S08,Miami Training Rooms,Estados Unidos,Salas de formación,USD

@@ -1,0 +1,53 @@
+entry_id,date,country,business_line,category,description,currency,amount,source_ref
+L0001,2026-11-08,España,seleccion,ingresos,Honorarios de selección · Lumatek Software · proceso 1,EUR,12000,ERP-202611-0001
+L0002,2026-11-15,España,seleccion,ingresos,Honorarios de selección · Grupo Almenar Retail · proceso 2,EUR,12000,ERP-202611-0002
+L0003,2026-11-22,España,seleccion,ingresos,Honorarios de selección · Finvalia Servicios · proceso 3,EUR,12000,ERP-202611-0003
+L0004,2026-11-01,España,seleccion,ingresos,Honorarios de selección · Orbita Cloud · proceso 4,EUR,12000,ERP-202611-0004
+L0005,2026-11-08,España,seleccion,ingresos,Honorarios de selección · Mercadia Hogar · proceso 5,EUR,12000,ERP-202611-0005
+L0006,2026-11-15,España,seleccion,ingresos,Honorarios de selección · Caudal Seguros · proceso 6,EUR,12000,ERP-202611-0006
+L0007,2026-11-22,España,seleccion,ingresos,Honorarios de selección · Lumatek Software · proceso 7,EUR,12000,ERP-202611-0007
+L0008,2026-11-01,España,seleccion,ingresos,Honorarios de selección · Grupo Almenar Retail · proceso 8,EUR,12000,ERP-202611-0008
+L0009,2026-11-08,España,seleccion,ingresos,Honorarios de selección · Finvalia Servicios · proceso 9,EUR,12000,ERP-202611-0009
+L0010,2026-11-15,España,seleccion,ingresos,Honorarios de selección · Orbita Cloud · proceso 10,EUR,12000,ERP-202611-0010
+L0011,2026-11-22,España,seleccion,ingresos,Honorarios de selección · Mercadia Hogar · proceso 11,EUR,12000,ERP-202611-0011
+L0012,2026-11-01,España,seleccion,ingresos,Honorarios de selección · Caudal Seguros · proceso 12,EUR,12000,ERP-202611-0012
+L0013,2026-11-08,España,seleccion,ingresos,Honorarios de selección · Lumatek Software · proceso 13,EUR,12000,ERP-202611-0013
+L0014,2026-11-15,España,seleccion,ingresos,Honorarios de selección · Grupo Almenar Retail · proceso 14,EUR,12000,ERP-202611-0014
+L0015,2026-11-22,España,seleccion,ingresos,Honorarios de selección · Finvalia Servicios · proceso 15,EUR,12000,ERP-202611-0015
+L0016,2026-11-01,España,seleccion,ingresos,Honorarios de selección · Orbita Cloud · proceso 16,EUR,12000,ERP-202611-0016
+L0017,2026-11-08,España,seleccion,ingresos,Honorarios de selección · Mercadia Hogar · proceso 17,EUR,12000,ERP-202611-0017
+L0018,2026-11-15,España,seleccion,ingresos,Honorarios de selección · Caudal Seguros · proceso 18,EUR,12000,ERP-202611-0018
+L0019,2026-11-22,España,seleccion,ingresos,Honorarios de selección · Lumatek Software · proceso 19,EUR,12000,ERP-202611-0019
+L0020,2026-11-01,España,seleccion,ingresos,Honorarios de selección · Grupo Almenar Retail · proceso 20,EUR,12000,ERP-202611-0020
+L0021,2026-11-08,España,seleccion,ingresos,Honorarios de selección · Finvalia Servicios · proceso 21,EUR,12000,ERP-202611-0021
+L0022,2026-11-15,España,seleccion,ingresos,Honorarios de selección · Orbita Cloud · proceso 22,EUR,12000,ERP-202611-0022
+L0023,2026-11-22,España,seleccion,ingresos,Honorarios de selección · Mercadia Hogar · proceso 23,EUR,12000,ERP-202611-0023
+L0024,2026-11-01,España,seleccion,ingresos,Honorarios de selección · Caudal Seguros · proceso 24,EUR,12000,ERP-202611-0024
+L0025,2026-11-08,España,seleccion,ingresos,Honorarios de selección · Lumatek Software · proceso 25,EUR,12000,ERP-202611-0025
+L0026,2026-11-15,España,seleccion,ingresos,Honorarios de selección · Grupo Almenar Retail · proceso 26,EUR,12000,ERP-202611-0026
+L0027,2026-11-22,Estados Unidos,soporte,ingresos,Soporte externalizado · Brightpine Tech · 1500 horas,USD,60000,ERP-202611-0027
+L0028,2026-11-01,Estados Unidos,soporte,ingresos,Soporte externalizado · Harborline Finance · 1100 horas,USD,44000,ERP-202611-0028
+L0029,2026-11-08,Estados Unidos,soporte,ingresos,Soporte externalizado · Orbita Cloud · 900 horas,USD,36000,ERP-202611-0029
+L0030,2026-11-15,Estados Unidos,soporte,ingresos,Soporte externalizado · Lumatek Software · 700 horas,USD,28000,ERP-202611-0030
+L0031,2026-11-22,España,formacion,ingresos,Formación corporativa · Grupo Almenar Retail · 4 días,EUR,32000,ERP-202611-0031
+L0032,2026-11-01,España,formacion,ingresos,Formación corporativa · Finvalia Servicios · 3 días,EUR,24000,ERP-202611-0032
+L0033,2026-11-08,España,formacion,ingresos,Formación corporativa · Mercadia Hogar · 3 días,EUR,24000,ERP-202611-0033
+L0034,2026-11-15,España,formacion,ingresos,Formación corporativa · Caudal Seguros · 2 días,EUR,16000,ERP-202611-0034
+L0035,2026-11-22,España,seleccion,plataforma_busqueda,JobReach Pro · licencia · precio unitario 702.00 · cantidad 25,EUR,-17550.00,ERP-202611-0035
+L0036,2026-11-01,España,seleccion,plataforma_busqueda,JobReach Pro · licencia · precio unitario 702.00 · cantidad 15,EUR,-10530.00,ERP-202611-0036
+L0037,2026-11-08,España,seleccion,evaluacion_psicometrica,AssessPro · evaluación · precio unitario 39.52 · cantidad 160,EUR,-6323.20,ERP-202611-0037
+L0038,2026-11-15,España,seleccion,evaluacion_psicometrica,AssessPro · evaluación · precio unitario 39.52 · cantidad 140,EUR,-5532.80,ERP-202611-0038
+L0039,2026-11-22,España,formacion,salas_formacion,Espacios Turia · día · precio unitario 428.40 · cantidad 7,EUR,-2998.80,ERP-202611-0039
+L0040,2026-11-01,España,formacion,salas_formacion,Espacios Turia · día · precio unitario 428.40 · cantidad 5,EUR,-2142.00,ERP-202611-0040
+L0041,2026-11-08,Estados Unidos,soporte,telefonia_soporte,VoxCloud Contact · puesto · precio unitario 100.70 · cantidad 18,USD,-1812.60,ERP-202611-0041
+L0042,2026-11-15,Estados Unidos,soporte,telefonia_soporte,VoxCloud Contact · puesto · precio unitario 100.70 · cantidad 12,USD,-1208.40,ERP-202611-0042
+L0043,2026-11-22,España,general,nomina,Nómina agregada España · retribuciones,EUR,-295000,ERP-202611-0043
+L0044,2026-11-01,España,general,nomina,Nómina agregada España · cotizaciones,EUR,-88000,ERP-202611-0044
+L0045,2026-11-08,España,general,alquiler,Alquiler oficina Valencia · primera quincena,EUR,-9000,ERP-202611-0045
+L0046,2026-11-15,España,general,alquiler,Alquiler oficina Valencia · segunda quincena,EUR,-9000,ERP-202611-0046
+L0047,2026-11-22,España,general,marketing,Campañas digitales,EUR,-7400,ERP-202611-0047
+L0048,2026-11-01,España,general,marketing,Eventos y contenidos,EUR,-5000,ERP-202611-0048
+L0049,2026-11-08,Estados Unidos,general,nomina,Nómina agregada Estados Unidos · retribuciones,USD,-81000,ERP-202611-0049
+L0050,2026-11-15,Estados Unidos,general,nomina,Nómina agregada Estados Unidos · cotizaciones,USD,-13000,ERP-202611-0050
+L0051,2026-11-22,Estados Unidos,general,alquiler,Alquiler oficina Miami · primera quincena,USD,-7000,ERP-202611-0051
+L0052,2026-11-01,Estados Unidos,general,alquiler,Alquiler oficina Miami · segunda quincena,USD,-7000,ERP-202611-0052
