@@ -1,0 +1,13 @@
+month,business_line,metric,value
+2026-11,seleccion,procesos_cerrados_presupuesto,25
+2026-11,seleccion,procesos_cerrados_real,26
+2026-11,seleccion,honorario_medio_eur_presupuesto,12000
+2026-11,seleccion,honorario_medio_eur_real,12000
+2026-11,soporte,horas_facturadas_presupuesto,4750
+2026-11,soporte,horas_facturadas_real,4200
+2026-11,soporte,tarifa_hora_usd_presupuesto,40
+2026-11,soporte,tarifa_hora_usd_real,40
+2026-11,formacion,dias_impartidos_presupuesto,15
+2026-11,formacion,dias_impartidos_real,12
+2026-11,formacion,ingreso_medio_dia_eur_presupuesto,8000
+2026-11,formacion,ingreso_medio_dia_eur_real,8000

@@ -1,0 +1,14 @@
+month,country,business_line,category,currency,amount
+2026-11,España,seleccion,ingresos,EUR,300000
+2026-11,Estados Unidos,soporte,ingresos,USD,190000
+2026-11,España,formacion,ingresos,EUR,120000
+2026-11,España,seleccion,plataforma_busqueda,EUR,-26000
+2026-11,España,seleccion,evaluacion_psicometrica,EUR,-11400
+2026-11,España,formacion,salas_formacion,EUR,-5040
+2026-11,España,general,nomina,EUR,-380000
+2026-11,España,general,alquiler,EUR,-18000
+2026-11,España,general,marketing,EUR,-12000
+2026-11,España,general,viajes,EUR,-6000
+2026-11,Estados Unidos,soporte,telefonia_soporte,USD,-2850
+2026-11,Estados Unidos,general,nomina,USD,-95000
+2026-11,Estados Unidos,general,alquiler,USD,-14000

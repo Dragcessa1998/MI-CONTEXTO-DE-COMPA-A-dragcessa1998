@@ -64,3 +64,5 @@
 - _Ya hecho por el agente:_ `main` unificado con el proyecto completo (Hitos 0-5 + integración + vista de procesos); no es necesario mergear los PRs salvo que la plataforma lo pida.
 
 Relacionado: [[projectbrief]] · [[techContext]]
+
+- **Cierre financiero mensual (26/12/2026)** ✅ en código y pruebas — `data/pipelines/financial_close`, API `/api/financial-close` y cron. Cifras con `Decimal` y trazabilidad por `entry_id`, revisión de Tom Reeves con `interrupt` persistente. Pendiente: servicio de correo real. Ver `docs/agent/financial-close/README.md`.
