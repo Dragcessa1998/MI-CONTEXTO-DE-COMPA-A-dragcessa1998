@@ -22,6 +22,7 @@ from fastapi.responses import JSONResponse
 from app_security import install_security_middleware
 from database import suppliers_table
 from routes.agent import router as agent_router
+from models import HealthResponse
 from routes.auth import router as auth_router
 from routes.chat import router as chat_router
 from routes.financial_close import router as financial_close_router
@@ -109,7 +110,7 @@ async def unhandled_exception_handler(_request: Request, _exc: Exception) -> JSO
     )
 
 
-@app.get("/health", tags=["health"])
-def health() -> dict:
+@app.get("/health", tags=["health"], response_model=HealthResponse)
+def health() -> HealthResponse:
     """Estado del servicio y tamaño del directorio."""
-    return {"status": "ok", "suppliers": len(suppliers_table())}
+    return HealthResponse(status="ok", suppliers=len(suppliers_table()))

@@ -22,6 +22,9 @@ from main import app  # noqa: E402
 from routes.rfp_events import rfp_event_broker  # noqa: E402
 from agent.guardrails import guardrail_events  # noqa: E402
 from rate_limit import model_rate_limiter  # noqa: E402
+from incident_service import clear_incident_summary_cache  # noqa: E402
+from main import app  # noqa: E402
+from routes.suppliers import clear_supplier_list_cache  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
@@ -33,12 +36,16 @@ def isolated_database(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(database, "DB_PATH", tmp_path / "suppliers.db.json")
     monkeypatch.setenv("JWT_SECRET", "test-secret-that-is-longer-than-thirty-two-characters")
     monkeypatch.setenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30")
+    clear_supplier_list_cache()
+    clear_incident_summary_cache()
 
     yield
 
     if database._db is not None:
         database._db.close()
     database._db = None
+    clear_supplier_list_cache()
+    clear_incident_summary_cache()
 
 
 @pytest.fixture(autouse=True)
