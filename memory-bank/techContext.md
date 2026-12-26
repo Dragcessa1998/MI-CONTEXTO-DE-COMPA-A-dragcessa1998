@@ -33,6 +33,10 @@
 - **ML tabular:** Python gestionado con `uv`; Pandas/NumPy, scikit-learn y
   Matplotlib. Los experimentos reproducibles viven en `scripts/`, los datasets
   oficiales en `data/raw/` y sus métricas/modelos/gráficos en `data/eval/`.
+- **Análisis de incidentes:** la validación, agregación y exportación CSV viven en
+  `packages/shared/nexova_shared/incident_analysis.py`; tanto `analyze.py` como
+  FastAPI importan esa fuente única. El último resumen exportable se mantiene en
+  memoria y nunca contiene PII de filas individuales.
 - **Web pública** → `uis/website`; **lógica interna/dashboards** → `uis/backoffice`, con **layouts separados**.
 - **Config por entorno:** variables vía `.env.local` (NO se commitea); cada app incluye `.env.example`.
 - **Despliegue reproducible endurecido:** Docker Compose construye website+backoffice, FastAPI, Talent API y Qdrant; Next actúa como proxy same-origin. Sólo las UIs se enlazan a loopback para el reverse proxy; APIs/Qdrant quedan en la red interna. Las imágenes arrancan producción sin reload y como `nexova`/`node`, nunca root.

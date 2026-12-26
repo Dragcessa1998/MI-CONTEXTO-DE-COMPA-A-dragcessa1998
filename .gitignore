@@ -28,6 +28,7 @@ data/raw/rfps/
 data/checkpoints/
 data/final/rfps/
 data/agent_memory.sqlite3*
+results.csv
 
 # Variables de entorno
 .env

@@ -69,6 +69,11 @@
 ## Próximos pasos previstos
 
 - Track oficial Python/FastAPI restante: **#22-24 Autenticación** (JWT sobre la Supplier API → flujos frontend → reset de contraseña) · **#25 Incident Analyzer** (`incidents-nexova.csv`).
+- **Company Incident File Analyzer (#25, cierre 17/08/2026)** ✅ — `scripts/analyze.py` acepta cualquier ruta CSV, imprime un resumen legible y exporta `results.csv` bajo confirmación; el wrapper raíz conserva compatibilidad. La fuente única `packages/shared/nexova_shared/incident_analysis.py` valida y agrega sin conservar PII; FastAPI añade `POST /api/incidents/analyze`, recuperación del último resumen y exportación CSV. El backoffice incorpora `/incident-analysis` con selector, métricas, desglose de inválidos, recuperación tras recarga y descarga. El dataset oficial coincide exactamente: **100 total, 96 válidos, 4 inválidos, categorías 28/18/21/17/12, estados 27/56/13, satisfacción 3,84**. **46 pruebas** pasan; Next se actualizó a 16.3.1/PostCSS 8.5.26, `npm audit` queda en cero y el build genera 6 rutas. `docs/evidence/` conserva la transcripción real y la captura del panel sin PII.
+
+## Próximos pasos previstos
+
+- Track oficial Python/FastAPI restante: **#22-24 Autenticación** (JWT sobre la Supplier API → flujos frontend → reset de contraseña) · **#27 Architecture Proposal**.
 - Posible mejora pendiente: conectar también el **tracker standalone** (app del Hito 3) a la API real (el backoffice ya tiene su propia vista de pipeline en `/processes`).
 
 ## Tareas del usuario pendientes (no automatizables por el agente)

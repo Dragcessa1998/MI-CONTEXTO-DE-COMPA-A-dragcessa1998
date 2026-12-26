@@ -11,6 +11,7 @@ const NAV = [
   { label: "Soporte en vivo", href: "/support" },
   { label: "RFPs", href: "/rfps" },
   { label: "Incorporaciones", href: "/onboarding" },
+  { label: "Analizar CSV", href: "/incident-analysis" },
 ];
 
 /** Enlaces de la barra lateral con resaltado de la ruta activa. */
