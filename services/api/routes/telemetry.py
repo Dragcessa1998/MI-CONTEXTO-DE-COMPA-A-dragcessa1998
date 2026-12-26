@@ -12,6 +12,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from telemetry.analysis import local_store
 
 
 logger = logging.getLogger(__name__)
@@ -81,7 +82,7 @@ class SupabaseTelemetryStore:
             raise RuntimeError("Supabase telemetry bulk insert failed") from exc
 
 
-storage: TelemetryStore = SupabaseTelemetryStore()
+storage: TelemetryStore = local_store() or SupabaseTelemetryStore()
 
 
 def event_to_row(event: TelemetryEvent) -> dict[str, Any]:

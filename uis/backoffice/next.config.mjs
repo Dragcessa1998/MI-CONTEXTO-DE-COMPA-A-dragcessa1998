@@ -15,6 +15,7 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  agentRules: false,
   turbopack: { root: workspaceRoot },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

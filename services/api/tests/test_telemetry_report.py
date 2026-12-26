@@ -189,3 +189,15 @@ def test_report_endpoint_rejects_an_inverted_period(anonymous_client: TestClient
 
     assert response.status_code == 422
     assert response.json() == {"detail": "start_date must be before end_date"}
+
+
+def test_local_store_filters_by_period_and_type(tmp_path):
+    store = analysis.LocalTelemetryStore(tmp_path / "events.jsonl")
+    assert store.load(datetime(2026, 1, 1, tzinfo=timezone.utc), datetime(2027, 1, 1, tzinfo=timezone.utc)) == []
+    store.bulk_insert([
+        {"id": "1", "timestamp": "2026-08-03T09:00:00Z", "event_type": "login_failed"},
+        {"id": "2", "timestamp": "2026-08-03T10:00:00Z", "event_type": "page_viewed"},
+        {"id": "3", "timestamp": "2026-08-04T00:00:00Z", "event_type": "login_failed"},
+    ])
+    rows = store.load(datetime(2026, 8, 3, tzinfo=timezone.utc), datetime(2026, 8, 4, tzinfo=timezone.utc), ("login_failed",))
+    assert [row["id"] for row in rows] == ["1"]

@@ -3,6 +3,8 @@
 import json
 import os
 from datetime import datetime
+from pathlib import Path
+from threading import Lock
 from typing import Any, Protocol
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -74,6 +76,41 @@ class SupabaseTelemetryReader:
         if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
             raise RuntimeError("Supabase telemetry query returned an invalid payload")
         return rows
+
+
+class LocalTelemetryStore:
+    """Eventos en un archivo JSON Lines para desarrollo y demos; en producción se usa Supabase."""
+
+    # ponytail: lee el archivo entero en cada informe; suficiente para una demo.
+    def __init__(self, path: Path) -> None:
+        self.path, self._lock = path, Lock()
+
+    def bulk_insert(self, rows: list[dict[str, Any]]) -> None:
+        with self._lock:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("a", encoding="utf-8") as target:
+                target.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+
+    def load(
+        self,
+        start_date: datetime,
+        end_date: datetime,
+        event_types: tuple[str, ...] | None = None,
+    ) -> list[dict[str, Any]]:
+        with self._lock:
+            lines = self.path.read_text(encoding="utf-8").splitlines() if self.path.is_file() else []
+        rows = [json.loads(line) for line in lines]
+        return [
+            row
+            for row in rows
+            if start_date <= datetime.fromisoformat(row["timestamp"]) < end_date
+            and (not event_types or row["event_type"] in event_types)
+        ]
+
+
+def local_store() -> LocalTelemetryStore | None:
+    path = os.getenv("TELEMETRY_LOCAL_FILE", "").strip()
+    return LocalTelemetryStore(Path(path)) if path else None
 
 
 def _load_frame(

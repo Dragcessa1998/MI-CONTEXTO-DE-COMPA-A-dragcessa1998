@@ -16,6 +16,7 @@ from security import get_user_from_token
 router = APIRouter(tags=["agent-chat"])
 _IDENTIFIER = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{2,79}$")
 _JWT_PROTOCOL_PREFIX = "nexova.jwt."
+_CHAT_PROTOCOL = "nexova.chat"
 
 
 class UserMessageData(BaseModel):
@@ -92,8 +93,10 @@ async def support_chat_socket(
         return
 
     queue = chat_hub.subscribe(session)
-    # El servidor no refleja el protocolo que contiene el token en la respuesta.
-    await websocket.accept()
+    # El navegador corta la conexión si no se elige uno de los protocolos ofrecidos.
+    # Se elige el público; el que contiene el token nunca vuelve en la respuesta.
+    offered = [item.strip() for item in websocket.headers.get("sec-websocket-protocol", "").split(",")]
+    await websocket.accept(subprotocol=_CHAT_PROTOCOL if _CHAT_PROTOCOL in offered else None)
     await websocket.send_json({"event": "session_snapshot", "data": session.snapshot()})
     sender = asyncio.create_task(_send_events(websocket, queue), name=f"chat-sender:{session_id}")
     try:

@@ -33,9 +33,9 @@ describe("tracker API service", () => {
     assert.deepEqual(JSON.parse(String(requestInit?.body)), input);
   });
 
-  it("surfaces API detail errors", async () => {
+  it("translates API errors without leaking server detail", async () => {
     globalThis.fetch = async () => new Response(JSON.stringify({ detail: "Email already exists" }), { status: 409, headers: { "Content-Type": "application/json" } });
-    await assert.rejects(() => createRecord({ full_name: "Duplicate", email: "duplicate@example.com", phone: "1", position: "Test", experience_years: 0 }), /Email already exists/);
+    await assert.rejects(() => createRecord({ full_name: "Duplicate", email: "duplicate@example.com", phone: "1", position: "Test", experience_years: 0 }), /Ya existe un registro con esos datos/);
   });
 });
 

@@ -5,7 +5,7 @@ consulta read-only de incidentes y reglas de respuesta. Sólo cambia el canal:
 
 ```text
 wss://nexova.example/platform-api/agent/ws/{session_id}?client_id={client_id}
-Sec-WebSocket-Protocol: nexova.jwt.{jwt}
+Sec-WebSocket-Protocol: nexova.chat, nexova.jwt.{jwt}
 ```
 
 El token nunca aparece en la URL. El servidor lo extrae del subprotocolo, no lo

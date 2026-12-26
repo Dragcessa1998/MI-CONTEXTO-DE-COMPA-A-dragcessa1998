@@ -32,6 +32,9 @@ del curso: la web pública, la lógica de negocio, el panel interno y las APIs.
 | Sales Forecasting with Regression | Random Forest + evaluación temporal + rango P10–P90 | ✅ |
 | Company Incident File Analyzer | CLI + API multipart + página `/incident-analysis` | ✅ |
 | Data Pipeline Enhancement (Part 3) | Subflows Prefect + pruebas aisladas + `/reporting` | ✅ |
+| Financial Close | Agente de cierre mensual con revisión humana + `/financial-close` | ✅ código · correo real pendiente |
+| Supplier Contracts | Supervisor con dos especialistas y doble aprobación + `/supplier-contracts` | ✅ código · correo real pendiente |
+| Onboarding Orchestrator | Grafo de ocho etapas con aprobaciones + `/onboarding` | ✅ código · correo real pendiente |
 
 Extras construidos sobre la base: **`services/talent-api`** (API de talento en Express/TS),
 la **integración en vivo** del backoffice con esa API y la **vista de procesos** (pipeline).
@@ -88,6 +91,26 @@ La **lógica de negocio** (tipos, scoring, validaciones) vive una sola vez en `s
 ---
 
 ## Quick start
+
+### Demo completa en Windows
+
+```powershell
+pwsh scripts/demo.ps1
+```
+
+Requiere `uv`, Node.js y PowerShell 7. Instala dependencias, siembra datos ficticios, compila y abre las
+dos APIs y el backoffice en <http://127.0.0.1:3001>. Todos los módulos están en el menú. La primera vez pide una
+contraseña para las cuentas de demostración:
+
+| Cuenta | Qué puede enseñar |
+| --- | --- |
+| `laura.mendoza@nexova.example` | Dirección: segunda aprobación de contratos |
+| `javier.almeida@nexova.example` | Operaciones: precios y contratos de proveedores |
+| `tom.reeves@nexova.example` | Finanzas: cierre mensual |
+| `patricia.solis@nexova.example` | RR. HH.: incorporaciones |
+
+Tres módulos necesitan servicios externos: **RFP** requiere PostgreSQL (`DATABASE_URL`) y un modelo; **Conocimiento** y
+**Soporte en vivo**, un modelo (`OPENAI_API_KEY`) y los documentos indexados. Sin ellos se abren, pero no responden.
 
 Para el baseline integrado, usa Compose con un secreto JWT de al menos 32 caracteres. Las APIs y Qdrant permanecen en la red interna y sólo las UIs se enlazan a loopback:
 

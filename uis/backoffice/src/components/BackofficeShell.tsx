@@ -39,7 +39,7 @@ export default function BackofficeShell({ children }: { children: React.ReactNod
             <span className="block text-xs text-slate-400">Backoffice</span>
           </div>
         </div>
-        <nav className="mt-2 flex-1 overflow-y-auto px-3" aria-label="Navegación del backoffice">
+        <nav className="mt-2 flex-1 overflow-y-auto px-3 [color-scheme:dark] [scrollbar-width:thin]" aria-label="Navegación del backoffice">
           <NavLinks />
         </nav>
         <p className="px-5 py-4 text-xs text-slate-500">{user.email}</p>

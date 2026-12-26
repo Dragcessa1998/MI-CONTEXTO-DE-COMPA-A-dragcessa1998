@@ -62,7 +62,7 @@ export function connectSupportChat(options: ConnectOptions): {
     const bearerProtocol = `nexova.jwt.${options.token}`;
     socket = new WebSocket(
       `${websocketBaseUrl()}/agent/ws/${encodeURIComponent(options.sessionId)}?${query}`,
-      [bearerProtocol],
+      ["nexova.chat", bearerProtocol],
     );
     socket.onopen = () => {
       options.onState({ status: "connected" });

@@ -13,11 +13,12 @@ from telemetry.analysis import (
     error_rate_by_type,
     events_per_day,
     latency_by_route,
+    local_store,
 )
 
 
 router = APIRouter(prefix="/telemetry", tags=["telemetry"])
-reader: TelemetryReader = SupabaseTelemetryReader()
+reader: TelemetryReader = local_store() or SupabaseTelemetryReader()
 CACHE_TTL_SECONDS = 60
 _report_cache: dict[tuple[str, str], tuple[float, dict[str, Any]]] = {}
 _cache_lock = Lock()

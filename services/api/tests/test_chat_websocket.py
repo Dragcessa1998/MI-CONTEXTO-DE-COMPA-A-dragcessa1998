@@ -21,7 +21,7 @@ def _url(_client: TestClient, session_id: str, client_id: str = "client_test") -
 
 
 def _protocols(client: TestClient) -> list[str]:
-    return [f"nexova.jwt.{_token(client)}"]
+    return ["nexova.chat", f"nexova.jwt.{_token(client)}"]
 
 
 def _receive_until(socket, event_name: str, limit: int = 100) -> tuple[dict, list[dict]]:
@@ -102,6 +102,7 @@ def test_interrupt_stops_old_tokens_keeps_partial_and_rehydrates(
     monkeypatch.setattr(chat_hub, "token_source", token_source)
     url = _url(client, "chat_interrupt_test")
     with client.websocket_connect(url, subprotocols=_protocols(client)) as socket:
+        assert socket.accepted_subprotocol == "nexova.chat"
         snapshot = socket.receive_json()
         assert snapshot["event"] == "session_snapshot"
         assert snapshot["data"]["agent_id"] == "first_line_support"
