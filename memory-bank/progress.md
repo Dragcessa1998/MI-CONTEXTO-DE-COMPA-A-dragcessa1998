@@ -66,3 +66,4 @@
 Relacionado: [[projectbrief]] · [[techContext]]
 
 - **Cierre financiero mensual (26/12/2026)** ✅ en código y pruebas — `data/pipelines/financial_close`, API `/api/financial-close` y cron. Cifras con `Decimal` y trazabilidad por `entry_id`, revisión de Tom Reeves con `interrupt` persistente. Pendiente: servicio de correo real. Ver `docs/agent/financial-close/README.md`.
+- **Proveedores y contratos (26/12/2026)** ✅ en código y pruebas — `data/pipelines/supplier_contracts`, API `/api/supplier-contracts` y cron de avisos. Supervisor LangGraph con especialistas de precios y contratos; doble aprobación por encima de 150.000 EUR. Pendiente: servicio de correo real. Ver `docs/agent/supplier-contracts/README.md`.

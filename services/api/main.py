@@ -29,6 +29,7 @@ from routes.incidents import router as incidents_router
 from routes.knowledge import router as knowledge_router
 from routes.profiles import router as profiles_router
 from routes.rfps import router as rfps_router
+from routes.supplier_contracts import router as supplier_contracts_router
 from routes.suppliers import router as suppliers_router
 from routes.users import router as users_router
 
@@ -54,6 +55,7 @@ app.include_router(agent_router)
 app.include_router(chat_router)
 app.include_router(rfps_router)
 app.include_router(financial_close_router)
+app.include_router(supplier_contracts_router)
 
 
 def _sanitize_non_finite(value: object) -> object:
