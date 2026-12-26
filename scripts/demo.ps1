@@ -46,5 +46,12 @@ $jobs = @(
     Start-Process cmd '/c npm start' -WorkingDirectory (Join-Path $root 'services/talent-api') -NoNewWindow -PassThru
     Start-Process cmd '/c npm start -- -p 3001 -H 127.0.0.1' -WorkingDirectory (Join-Path $root 'uis/backoffice') -NoNewWindow -PassThru
 )
-Write-Host "`nBackoffice: http://127.0.0.1:3001  (entra, por ejemplo, con laura.mendoza@nexova.example)`n"
-try { Wait-Process -Id $jobs.Id } finally { $jobs | ForEach-Object { taskkill /T /F /PID $_.Id 2>$null | Out-Null } }
+try {
+    # La primera vez la API puede tardar cerca de un minuto en arrancar.
+    while (-not $jobs[0].HasExited) {
+        try { Invoke-RestMethod http://127.0.0.1:8000/health -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep 1 }
+    }
+    if ($jobs[0].HasExited) { throw 'La API no ha arrancado; mira el error de arriba.' }
+    Write-Host "`nLista: http://127.0.0.1:3001  (entra, por ejemplo, con laura.mendoza@nexova.example)`n"
+    Wait-Process -Id $jobs.Id
+} finally { $jobs | ForEach-Object { taskkill /T /F /PID $_.Id 2>$null | Out-Null } }
