@@ -81,6 +81,11 @@ def profiles_table() -> LockedTable:
     return LockedTable(get_tinydb().table("profiles"))
 
 
+def password_reset_tokens_table() -> LockedTable:
+    """Tokens de recuperación de un solo uso; solo se guarda su hash."""
+    return LockedTable(get_tinydb().table("password_reset_tokens"))
+
+
 def incidents_table() -> LockedTable:
     """Incidentes operativos centralizados de Nexova."""
     return LockedTable(get_tinydb().table("incidents"))

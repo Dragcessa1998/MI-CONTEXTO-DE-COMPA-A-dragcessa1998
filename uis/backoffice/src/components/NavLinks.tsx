@@ -21,6 +21,8 @@ const NAV = [
   { label: "Inventario · Entradas", href: "/inventory/orders/inbound" },
   { label: "Inventario · Salidas", href: "/inventory/orders/outbound" },
   { label: "Inventario · Historial", href: "/inventory/orders" },
+  { label: "Mi perfil", href: "/account/profile" },
+  { label: "Cambiar contraseña", href: "/account/change-password" },
 ];
 
 /** Enlaces de la barra lateral con resaltado de la ruta activa. */
@@ -50,6 +52,10 @@ export default function NavLinks() {
         <button
           type="button"
           onClick={() => { logout(); router.replace("/login"); }}
+          onClick={() => {
+            logout();
+            router.replace("/login");
+          }}
           className="w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-300 hover:bg-slate-800"
         >
           Cerrar sesión

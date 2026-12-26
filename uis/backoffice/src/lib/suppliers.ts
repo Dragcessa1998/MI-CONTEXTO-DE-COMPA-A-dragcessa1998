@@ -7,7 +7,7 @@
  */
 
 import { ApiError } from "@/lib/api";
-import { SESSION_TOKEN_KEY } from "@/lib/incidents";
+import { authenticatedHeaders, clearExpiredSession } from "@/lib/auth";
 
 const SUPPLIERS_API_URL = process.env.NEXT_PUBLIC_SUPPLIERS_API_URL ?? "/platform-api";
 
@@ -103,15 +103,10 @@ export function extractFastApiError(body: unknown): string | null {
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
-  const token = typeof window === "undefined" ? "" : window.localStorage.getItem(SESSION_TOKEN_KEY) ?? "";
   try {
     res = await fetch(`${SUPPLIERS_API_URL}${path}`, {
       ...init,
-      headers: {
-        "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        ...(init?.headers ?? {}),
-      },
+      headers: authenticatedHeaders(init?.headers),
       cache: "no-store",
     });
   } catch {
@@ -126,8 +121,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   if (!res.ok) {
+    if (res.status === 401) clearExpiredSession();
     const message = res.status === 401
-      ? "Tu sesión no es válida. Inicia sesión desde el gestor de incidentes y vuelve a intentarlo."
+      ? "Tu sesión no es válida. Inicia sesión de nuevo."
       : res.status === 403
         ? "No tienes permiso para realizar esta acción."
         : res.status >= 500

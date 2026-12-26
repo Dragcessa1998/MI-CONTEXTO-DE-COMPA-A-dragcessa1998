@@ -45,6 +45,7 @@ def isolated_database(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     )
     monkeypatch.setenv("PIPELINE_STATE_DIR", str(tmp_path / "pipeline-state"))
     monkeypatch.setenv("PREFECT_HOME", str(tmp_path / "prefect-home"))
+    monkeypatch.setenv("PASSWORD_RESET_EXPIRE_MINUTES", "30")
 
     yield
 

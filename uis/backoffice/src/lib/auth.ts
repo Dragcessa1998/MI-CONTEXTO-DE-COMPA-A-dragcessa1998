@@ -1,8 +1,7 @@
 export const AUTH_API_URL =
   process.env.NEXT_PUBLIC_AUTH_API_URL ??
   process.env.NEXT_PUBLIC_PLATFORM_API_URL ??
-  process.env.NEXT_PUBLIC_SUPPLIERS_API_URL ??
-  "http://localhost:8000";
+  "/platform-api";
 
 export const SESSION_TOKEN_KEY = "nexova_access_token";
 export const AUTH_EXPIRED_EVENT = "nexova:auth-expired";
@@ -32,6 +31,8 @@ export interface RegistrationInput {
   address: string;
 }
 
+export type ProfileInput = Pick<Profile, "name" | "phone" | "address">;
+
 export class AuthError extends Error {
   constructor(
     message: string,
@@ -50,9 +51,9 @@ export function sessionToken(): string {
 }
 
 export function authenticatedHeaders(headers?: HeadersInit): HeadersInit {
+  const token = sessionToken();
   const result = new Headers(headers);
   if (!result.has("Content-Type")) result.set("Content-Type", "application/json");
-  const token = sessionToken();
   if (token && !result.has("Authorization")) result.set("Authorization", `Bearer ${token}`);
   return result;
 }
@@ -94,6 +95,7 @@ async function request<T>(path: string, init: RequestInit = {}, authenticated = 
   } catch {
     throw new AuthError("No se pudo conectar con el servicio de autenticación.");
   }
+
   const body = await response.json().catch(() => null);
   if (!response.ok) {
     if (response.status === 401 && authenticated) clearExpiredSession();
@@ -112,4 +114,25 @@ export const authApi = {
   register: (input: RegistrationInput) =>
     request<AuthUser>("/users", { method: "POST", body: JSON.stringify(input) }),
   me: () => request<AuthUser>("/auth/me", {}, true),
+  updateProfile: (input: ProfileInput) =>
+    request<Profile>("/profiles/me", { method: "PUT", body: JSON.stringify(input) }, true),
+  forgotPassword: (email: string) =>
+    request<{ message: string }>(
+      "/auth/forgot-password",
+      { method: "POST", body: JSON.stringify({ email }) },
+    ),
+  resetPassword: (token: string, newPassword: string) =>
+    request<{ message: string }>(
+      "/auth/reset-password",
+      { method: "POST", body: JSON.stringify({ token, new_password: newPassword }) },
+    ),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    request<{ message: string }>(
+      "/auth/change-password",
+      {
+        method: "POST",
+        body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
+      },
+      true,
+    ),
 };

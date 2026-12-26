@@ -54,7 +54,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["main", "models", "database", "seed", "rfp_repository", "rate_limit", "app_security", "ttl_cache", "inventory_models", "schemas", "inventory_seed"]
+py-modules = ["main", "auth_models", "auth_service", "email_service", "security", "models", "database", "seed", "rfp_repository", "rate_limit", "app_security", "ttl_cache", "inventory_models", "schemas", "inventory_seed"]
 packages = ["agent", "routes"]
 
 [tool.pytest.ini_options]

@@ -8,6 +8,7 @@ import {
   authApi,
   sessionToken,
   type AuthUser,
+  type ProfileInput,
   type RegistrationInput,
 } from "@/lib/auth";
 
@@ -16,6 +17,7 @@ interface AuthContextValue {
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (input: RegistrationInput) => Promise<void>;
+  updateProfile: (input: ProfileInput) => Promise<void>;
   logout: () => void;
 }
 
@@ -27,8 +29,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    const expire = () => active && setUser(null);
+    const expire = () => {
+      if (active) setUser(null);
+    };
     window.addEventListener(AUTH_EXPIRED_EVENT, expire);
+
     async function hydrate() {
       if (!sessionToken()) {
         if (active) setLoading(false);
@@ -67,12 +72,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await login(input.email, input.password);
   }
 
+  async function updateProfile(input: ProfileInput) {
+    const profile = await authApi.updateProfile(input);
+    setUser((current) => (current ? { ...current, profile } : current));
+  }
+
   function logout() {
     window.localStorage.removeItem(SESSION_TOKEN_KEY);
     setUser(null);
   }
 
-  const value = useMemo(() => ({ user, loading, login, register, logout }), [user, loading]);
+  const value = useMemo(
+    () => ({ user, loading, login, register, updateProfile, logout }),
+    [user, loading],
+  );
+
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

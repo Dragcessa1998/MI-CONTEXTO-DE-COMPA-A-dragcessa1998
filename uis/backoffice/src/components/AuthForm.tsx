@@ -7,12 +7,24 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { AuthError, type RegistrationInput } from "@/lib/auth";
 
-const EMPTY: RegistrationInput = { email: "", password: "", name: "", phone: "", address: "" };
+const EMPTY_REGISTRATION: RegistrationInput = {
+  email: "",
+  password: "",
+  name: "",
+  phone: "",
+  address: "",
+};
 
-export default function AuthForm({ mode }: { mode: "login" | "register" }) {
+export default function AuthForm({
+  mode,
+  resetSuccess = false,
+}: {
+  mode: "login" | "register";
+  resetSuccess?: boolean;
+}) {
   const router = useRouter();
   const { login, register } = useAuth();
-  const [form, setForm] = useState(EMPTY);
+  const [form, setForm] = useState(EMPTY_REGISTRATION);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -28,19 +40,27 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
     const nextErrors: Record<string, string> = {};
     if (!form.email.trim()) nextErrors.email = "Escribe tu email.";
     if (!form.password) nextErrors.password = "Escribe tu contraseña.";
-    if (mode === "register" && form.password.length < 8) nextErrors.password = "Usa al menos 8 caracteres.";
-    if (Object.keys(nextErrors).length) return setErrors(nextErrors);
+    if (mode === "register" && form.password.length < 8) {
+      nextErrors.password = "Usa al menos 8 caracteres.";
+    }
+    if (Object.keys(nextErrors).length) {
+      setErrors(nextErrors);
+      return;
+    }
+
     setBusy(true);
     setMessage("");
     try {
       if (mode === "login") await login(form.email.trim(), form.password);
       else await register({ ...form, email: form.email.trim() });
-      router.replace("/inventory/products");
+      router.replace("/");
     } catch (error) {
       if (error instanceof AuthError) {
         setErrors(error.fields);
         setMessage(error.status === 401 ? "Email o contraseña incorrectos." : error.message);
-      } else setMessage("No se pudo completar la operación.");
+      } else {
+        setMessage("No se pudo completar la operación.");
+      }
     } finally {
       setBusy(false);
     }
@@ -64,13 +84,37 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   return (
     <section className="mx-auto mt-12 max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
       <p className="text-xs font-bold uppercase tracking-widest text-brand-600">Nexova · Acceso seguro</p>
-      <h1 className="mt-1 text-2xl font-extrabold text-slate-900">{mode === "login" ? "Iniciar sesión" : "Crear cuenta"}</h1>
+      <h1 className="mt-1 text-2xl font-extrabold text-slate-900">
+        {mode === "login" ? "Iniciar sesión" : "Crear cuenta"}
+      </h1>
       <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+        {resetSuccess && mode === "login" && (
+          <p role="status" className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+            Contraseña restablecida. Ya puedes iniciar sesión.
+          </p>
+        )}
         {field("email", "Email", "email")}
         {field("password", "Contraseña", "password")}
-        {mode === "register" && <>{field("name", "Nombre")}{field("phone", "Teléfono", "tel")}{field("address", "Dirección")}</>}
+        {mode === "login" && (
+          <div className="text-right">
+            <Link className="text-sm font-semibold text-brand-700 hover:underline" href="/forgot-password">
+              ¿Olvidaste tu contraseña?
+            </Link>
+          </div>
+        )}
+        {mode === "register" && (
+          <>
+            {field("name", "Nombre")}
+            {field("phone", "Teléfono", "tel")}
+            {field("address", "Dirección")}
+          </>
+        )}
         {message && <p role="alert" className="text-sm text-rose-700">{message}</p>}
-        <button type="submit" disabled={busy} className="w-full rounded-lg bg-brand-600 px-4 py-2.5 font-semibold text-white hover:bg-brand-700 disabled:cursor-wait disabled:opacity-60">
+        <button
+          type="submit"
+          disabled={busy}
+          className="w-full rounded-lg bg-brand-600 px-4 py-2.5 font-semibold text-white hover:bg-brand-700 disabled:cursor-wait disabled:opacity-60"
+        >
           {busy ? "Procesando…" : mode === "login" ? "Entrar" : "Registrarme"}
         </button>
       </form>

@@ -10,7 +10,7 @@
  */
 
 import type { Candidate, Vacancy } from "@logic/types/models";
-import { SESSION_TOKEN_KEY } from "@/lib/incidents";
+import { authenticatedHeaders, clearExpiredSession } from "@/lib/auth";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "/talent-api";
 
@@ -102,15 +102,10 @@ export function safeHttpMessage(status: number): string {
 /** Realiza una petición a la API y normaliza errores de red y de negocio. */
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
-  const token = typeof window === "undefined" ? "" : window.localStorage.getItem(SESSION_TOKEN_KEY) ?? "";
   try {
     res = await fetch(`${API_URL}${path}`, {
       ...init,
-      headers: {
-        "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        ...(init?.headers ?? {}),
-      },
+      headers: authenticatedHeaders(init?.headers),
       cache: "no-store",
     });
   } catch {
@@ -129,6 +124,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   if (!res.ok) {
+    if (res.status === 401) clearExpiredSession();
     const contractedMessage = res.status < 500 ? extractError(body) : null;
     throw new ApiError(contractedMessage ?? safeHttpMessage(res.status), res.status);
   }

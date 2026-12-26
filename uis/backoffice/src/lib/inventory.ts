@@ -5,7 +5,7 @@ export const INVENTORY_API_URL =
   process.env.NEXT_PUBLIC_PLATFORM_API_URL ??
   process.env.NEXT_PUBLIC_AUTH_API_URL ??
   process.env.NEXT_PUBLIC_SUPPLIERS_API_URL ??
-  "http://localhost:8000";
+  "/platform-api";
 
 export const OFFICES = ["Valencia", "Miami"] as const;
 export type Office = (typeof OFFICES)[number];
