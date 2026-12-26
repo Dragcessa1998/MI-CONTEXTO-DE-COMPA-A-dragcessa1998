@@ -59,6 +59,11 @@
 - Aplicar y verificar el baseline OWASP en el servidor productivo desde consola autorizada; adjuntar salida de `apply_server_hardening.sh --check` y escaneo externo 22/443.
 - Configurar `MCP_AUTH_ISSUER`, `MCP_AUTH_AUDIENCE` y el token de servicio en un Codespace público; completar OAuth desde MCP Playground y adjuntar la evidencia de una llamada protegida.
 - Añadir saldo de API y ejecutar `scripts/setup_rag.py`, `scripts/evaluate_rag.py` y una consulta manual antes de iniciar el agente LangGraph.
+- **Backend Architecture Proposal (12/08/2026)** ✅ — `docs/ARCHITECTURE_PROPOSAL.md` propone un monolito modular FastAPI por dominios, documenta la transición desde Express/TinyDB, routers y endpoints, persistencia, configuración, CORS, convivencia con Next.js, riesgos y criterios medibles para una futura extracción de servicios; fuentes técnicas primarias enlazadas.
+
+## Próximos pasos previstos
+
+- Track oficial Python/FastAPI restante: **#22-24 Autenticación** (JWT sobre la Supplier API → flujos frontend → reset de contraseña) · **#25 Incident Analyzer** (`incidents-nexova.csv`).
 - Posible mejora pendiente: conectar también el **tracker standalone** (app del Hito 3) a la API real (el backoffice ya tiene su propia vista de pipeline en `/processes`).
 
 ## Tareas del usuario pendientes (no automatizables por el agente)
