@@ -9,7 +9,7 @@ from pathlib import Path
 def test_reproducible_parts_one_to_three_script(tmp_path: Path) -> None:
     repo_root = Path(__file__).resolve().parents[2]
     result = subprocess.run(
-        [sys.executable, str(repo_root / "scripts" / "run_rfp_workflow_e2e.py"), "--workdir", str(tmp_path)],
+        [sys.executable, str(repo_root / "scripts" / "run_rfp_workflow_e2e.py"), "--fake-llm", "--workdir", str(tmp_path)],
         cwd=repo_root,
         check=True,
         capture_output=True,

@@ -14,8 +14,20 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from data.pipelines.rfp_intake import run_proposal_generation, run_rfp_intake  # noqa: E402
+import data.pipelines.rfp_intake.proposal as proposal  # noqa: E402
 from data.pipelines.rfp_intake.approval import ApprovalWorkflowRuntime, generate_final_document  # noqa: E402
 from data.pipelines.rfp_intake.approval_models import ApprovalDecisionRequest  # noqa: E402
+
+
+def fake_llm(_instructions: str, prompt: str) -> str:
+    """Borrador fijo que cumple las reglas de Nexova, para probar el recorrido sin red."""
+
+    aspects = prompt.split("Aspectos clave:\n", 1)[1].split("\n\n", 1)[0]
+    currency = prompt.split("Divisa: ", 1)[1].split("\n", 1)[0]
+    return (
+        f"{aspects}\n\nCotizamos en {currency}. Incluye la garantía de satisfacción de 90 días. "
+        "Cada búsqueda ejecutiva dura al menos 15 días laborables. El SLA de respuesta es de 24 horas."
+    )
 
 
 def write_synthetic_rfp(path: Path) -> None:
@@ -119,7 +131,10 @@ def run_e2e(workdir: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workdir", type=Path, default=REPO_ROOT / "data" / "e2e" / "rfp")
+    parser.add_argument("--fake-llm", action="store_true", help="No llama al modelo real")
     args = parser.parse_args()
+    if args.fake_llm:
+        proposal.call_llm = fake_llm
     print(json.dumps(run_e2e(args.workdir), ensure_ascii=False, indent=2))
     return 0
 

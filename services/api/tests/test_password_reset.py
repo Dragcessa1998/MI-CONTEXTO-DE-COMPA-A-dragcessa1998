@@ -22,7 +22,7 @@ def register(client: TestClient, email: str = "reset@nexova.example") -> dict:
         json={"email": email, "password": PASSWORD, "name": "Reset Test"},
     )
     assert response.status_code == 201
-    return response.json()
+    return {**response.json(), "email": email}
 
 
 def login(client: TestClient, email: str, password: str = PASSWORD) -> str:

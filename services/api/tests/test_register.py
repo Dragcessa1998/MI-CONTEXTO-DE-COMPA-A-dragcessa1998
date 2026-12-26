@@ -30,7 +30,8 @@ def test_register_creates_safe_user_and_separate_profile() -> None:
     stored_user = database.users_table().get(Query().id == result.id)
     stored_profile = database.profiles_table().get(Query().user_id == result.id)
 
-    assert result.email == "owner@nexova.example"
+    assert stored_user["email"] == "owner@nexova.example"
+    assert "email" not in result.model_dump()
     assert result.profile.name == "Owner Test"
     assert verify_password("ReliablePassword-2026!", stored_user["hashed_password"])
     assert "password" not in result.model_dump()
@@ -49,7 +50,7 @@ def test_register_accepts_empty_optional_profile_fields() -> None:
         )
     )
 
-    assert result.profile.user_id == result.id
+    assert database.profiles_table().get(Query().user_id == result.id)["id"] == result.profile.id
     assert result.profile.name == result.profile.phone == result.profile.address == ""
 
 

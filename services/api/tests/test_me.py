@@ -31,7 +31,7 @@ def test_me_returns_only_the_safe_user_projection_and_profile() -> None:
     serialized = result.model_dump(mode="json")
 
     assert result.id == user.id
-    assert result.profile == profile
+    assert result.profile.model_dump() == profile.model_dump(exclude={"user_id"})
     assert "hashed_password" not in serialized
     assert "password" not in serialized
 

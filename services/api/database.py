@@ -36,6 +36,10 @@ class LockedTable:
         with _db_lock:
             return self._table.get(*args, **kwargs)
 
+    def search(self, *args: Any, **kwargs: Any) -> list[Document]:
+        with _db_lock:
+            return self._table.search(*args, **kwargs)
+
     def insert(self, document: Any) -> int:
         with _db_lock:
             return self._table.insert(document)
