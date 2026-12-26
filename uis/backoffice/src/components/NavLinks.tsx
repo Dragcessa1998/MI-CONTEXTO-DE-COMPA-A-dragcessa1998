@@ -10,6 +10,7 @@ const NAV = [
   { label: "Conocimiento", href: "/knowledge" },
   { label: "Soporte en vivo", href: "/support" },
   { label: "RFPs", href: "/rfps" },
+  { label: "Incorporaciones", href: "/onboarding" },
 ];
 
 /** Enlaces de la barra lateral con resaltado de la ruta activa. */

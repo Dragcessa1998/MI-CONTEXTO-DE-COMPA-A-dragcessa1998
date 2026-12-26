@@ -1,0 +1,74 @@
+{
+ "empresa": [
+  [["¿Cuántas líneas de negocio tiene Nexova?", ["Tres", "Dos", "Cinco"], "Las tres líneas de negocio"],
+   ["¿En qué año se fundó Nexova?", ["2011", "2001", "2019"], "Historia"],
+   ["¿Dónde está la sede?", ["En Valencia", "En Miami", "En Madrid"], "Oficinas"],
+   ["¿Qué tipo de empresas son la mayoría de los clientes?", ["Empresas medianas de tecnología, retail y servicios financieros", "Administraciones públicas", "Autónomos"], "Nuestros clientes"],
+   ["¿Quién toma las decisiones importantes cuando interviene la IA?", ["Las personas", "La IA", "El proveedor de la herramienta"], "La apuesta por la IA"]],
+  [["¿Cuál de estas NO es una línea de negocio de Nexova?", ["Asesoría fiscal", "Headhunting", "Formación corporativa"], "Las tres líneas de negocio"],
+   ["¿Quién dirige Nexova desde su fundación?", ["Laura Mendoza", "Sergio Molina", "Patricia Solís"], "Historia"],
+   ["¿Qué moneda se usa en la oficina de Miami?", ["El dólar", "El euro", "Cualquiera de las dos"], "Oficinas"],
+   ["¿Puede un cliente contratar más de una línea de negocio?", ["Sí, una, dos o las tres", "No, solo una", "Solo si está en España"], "Las tres líneas de negocio"],
+   ["¿A quién reporta el equipo de AI Engineering?", ["Al CTO, Sergio Molina", "A Marketing", "A los clientes"], "La apuesta por la IA"]]
+ ],
+ "operaciones": [
+  [["¿Con qué empieza un proceso de selección?", ["Con el briefing", "Con las entrevistas", "Con la shortlist"], "El briefing"],
+   ["¿Qué va justo después de la búsqueda?", ["La shortlist", "La contratación", "El briefing"], "Un proceso de selección de principio a fin"],
+   ["¿Cuál es el SLA del soporte externalizado?", ["24 horas", "48 horas", "Una semana"], "Soporte externalizado"],
+   ["¿Quién cualifica las oportunidades nuevas?", ["Los SDR", "Los agentes de soporte", "Los formadores"], "Cómo se vende"],
+   ["¿Quién dirige Formación Corporativa?", ["Elena Vargas", "Roberto Díaz", "Javier Almeida"], "Cómo se imparte la formación"]],
+  [["¿Cuál es el último paso de un proceso de selección?", ["La contratación", "Las entrevistas", "La shortlist"], "Un proceso de selección de principio a fin"],
+   ["¿Qué es la shortlist?", ["La lista corta de candidatos que se presenta al cliente", "La lista de clientes activos", "El contrato del candidato"], "Shortlist y entrevistas"],
+   ["¿Por qué canales atienden los equipos de soporte?", ["Teléfono, correo y chat", "Solo por correo", "Solo en persona"], "Soporte externalizado"],
+   ["¿Quién atiende a los clientes que ya tenemos?", ["Los account managers", "Los SDR", "Tecnología"], "Cómo se vende"],
+   ["¿Se empieza a buscar sin un briefing claro?", ["No", "Sí, para ganar tiempo", "Solo en Miami"], "El briefing"]]
+ ],
+ "funcion-consultor-seleccion": [
+  [["¿Cuántos procesos propios debes llevar a los 90 días?", ["Tres", "Diez", "Ninguno"], "Objetivos de los primeros 90 días"],
+   ["¿Quién es tu responsable directo?", ["Javier Almeida", "Marcos Ibáñez", "Elena Vargas"], "Con quién trabajas"],
+   ["¿Dónde se registra cada paso de un proceso?", ["En el ATS", "En una libreta", "En Slack"], "Primeros 30 días"],
+   ["¿Quién decide un cambio de tarifa?", ["Ventas", "El consultor", "El candidato"], "Qué no decides en solitario"],
+   ["¿Qué parte del proceso lleva el consultor?", ["Todo, de principio a fin", "Solo las entrevistas", "Solo la búsqueda"], "Responsabilidades"]],
+  [["¿Qué debes haber presentado a los 90 días?", ["Al menos una shortlist completa", "Un plan de marketing", "Un curso"], "Objetivos de los primeros 90 días"],
+   ["¿Qué departamento te pasa los clientes?", ["Ventas", "Tecnología", "RR. HH."], "Con quién trabajas"],
+   ["¿Qué haces durante los primeros 30 días?", ["Acompañar a un consultor con experiencia en dos procesos", "Llevar diez procesos en solitario", "Negociar tarifas"], "Primeros 30 días"],
+   ["¿Puedes presentar a un candidato en dos procesos a la vez?", ["No", "Sí", "Solo si el candidato insiste"], "Qué no decides en solitario"],
+   ["¿A quién mantiene informado el consultor?", ["Al cliente y a los candidatos", "Solo al cliente", "A nadie"], "Responsabilidades"]]
+ ],
+ "funcion-sdr": [
+  [["¿Cuántas reuniones cualificadas debes conseguir en 90 días?", ["Ocho", "Cien", "Ninguna"], "Objetivos de los primeros 90 días"],
+   ["¿Quién es tu responsable directo?", ["Marcos Ibáñez", "Javier Almeida", "Roberto Díaz"], "Con quién trabajas"],
+   ["¿A quién pasas una oportunidad cualificada?", ["A un account manager", "A un formador", "A un candidato"], "Responsabilidades"],
+   ["¿Quién aprueba los descuentos?", ["Marcos Ibáñez", "Cada SDR", "Marketing"], "Qué no decides en solitario"],
+   ["¿Dónde se registra el seguimiento?", ["En HubSpot", "En el ATS", "En el helpdesk"], "Objetivos de los primeros 90 días"]],
+  [["¿De cuántas empresas es la cartera propia a los 90 días?", ["60", "6", "600"], "Objetivos de los primeros 90 días"],
+   ["¿Qué equipo te pasa contactos?", ["Marketing", "Soporte", "RR. HH."], "Con quién trabajas"],
+   ["¿Qué hace el SDR en primer lugar?", ["Buscar empresas que encajan y hacer el primer contacto", "Firmar contratos", "Impartir formación"], "Responsabilidades"],
+   ["¿Puedes prometer un plazo de selección?", ["No", "Sí, siempre", "Solo a clientes nuevos"], "Qué no decides en solitario"],
+   ["¿Qué haces durante los primeros 30 días?", ["Escuchar llamadas y aprender las tres líneas de negocio", "Ofrecer descuentos", "Dirigir el equipo"], "Primeros 30 días"]]
+ ],
+ "herramientas": [
+  [["¿Para qué se usa HubSpot?", ["Es el CRM: empresas, contactos y oportunidades", "Para guardar candidatos", "Para las nóminas"], "HubSpot"],
+   ["¿Cuándo se registra una llamada con un cliente?", ["El mismo día", "A final de mes", "Solo si se cierra la venta"], "HubSpot"],
+   ["¿Quién usa el ATS?", ["Solo Selección de Talento", "Toda la empresa", "Los clientes"], "ATS"],
+   ["¿Qué se hace antes de crear una empresa en el CRM?", ["Buscar si ya existe", "Nada", "Pedir permiso al cliente"], "Buenas prácticas en el CRM"],
+   ["¿Qué herramienta se usa para la comunicación del día a día?", ["Slack", "El ATS", "El helpdesk"], "Herramientas comunes"]],
+  [["¿Qué incluye un registro útil en el CRM?", ["Con quién se habló, qué se acordó, el siguiente paso y su fecha", "Solo el nombre de la empresa", "Una opinión personal"], "Buenas prácticas en el CRM"],
+   ["¿Dónde se registran las incidencias de soporte?", ["En el helpdesk", "En HubSpot", "En el ATS"], "Helpdesk"],
+   ["¿Qué guarda el ATS?", ["Los candidatos y el estado de cada proceso", "Las facturas", "Las campañas"], "ATS"],
+   ["¿Dónde están el correo y el calendario?", ["En Google Workspace", "En HubSpot", "En el helpdesk"], "Herramientas comunes"],
+   ["Si una reunión no está en HubSpot, ¿qué supone para el equipo?", ["Que no ha ocurrido", "Que era secreta", "Que se aplazó"], "Buenas prácticas en el CRM"]]
+ ],
+ "lineamientos": [
+  [["Alguien de Ventas te pide el CV de un candidato. ¿Qué haces?", ["No lo compartes: los datos no salen de Selección", "Se lo envías por Slack", "Se lo enseñas en pantalla"], "Confidencialidad de candidatos"],
+   ["¿En cuántos procesos a la vez puede participar un candidato?", ["En uno", "En dos", "Sin límite"], "Exclusividad de candidatos"],
+   ["Una persona pide que borremos sus datos. ¿Qué haces?", ["Pasar la petición a Patricia Solís el mismo día", "Ignorarla", "Esperar a fin de mes"], "RGPD"],
+   ["¿Puedes contar a un cliente que otro busca director financiero?", ["No", "Sí, si son de sectores distintos", "Sí, si no das el nombre del puesto"], "Confidencialidad de clientes"],
+   ["Has enviado un CV a la persona equivocada. ¿Qué haces?", ["Avisar de inmediato a Patricia Solís y a Sergio Molina", "Borrar el correo y no decir nada", "Esperar a ver si alguien lo nota"], "Incidentes"]],
+  [["¿Qué datos se comparten con el cliente sobre un candidato?", ["Solo los necesarios para el proceso y con su permiso", "Todos los que tengamos", "Los que pida el cliente"], "Confidencialidad de candidatos"],
+   ["Un candidato está activo en un proceso. ¿Puedes proponerlo para otro?", ["No, mientras siga activo", "Sí, si encaja mejor", "Sí, si no se lo dices"], "Exclusividad de candidatos"],
+   ["Según el RGPD, ¿qué datos se recogen?", ["Solo los necesarios, para un fin concreto", "Todos los posibles, por si acaso", "Los que haya en redes sociales"], "RGPD"],
+   ["¿Puedes pegar un CV en una herramienta de IA externa?", ["No", "Sí, si es gratuita", "Sí, si quitas la foto"], "Uso de la IA"],
+   ["Un proveedor te ofrece un regalo caro antes de una decisión. ¿Qué haces?", ["No aceptarlo", "Aceptarlo y no decirlo", "Aceptarlo si es fin de año"], "Código de conducta"]]
+ ]
+}
