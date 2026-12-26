@@ -33,6 +33,7 @@ from routes.onboarding import router as onboarding_router
 from routes.inventory import router as inventory_router
 from routes.profiles import router as profiles_router
 from routes.rfps import router as rfps_router
+from routes.sales_forecast import router as sales_forecast_router
 from routes.supplier_contracts import router as supplier_contracts_router
 from reporting.routes import router as reporting_router
 from routes.suppliers import router as suppliers_router
@@ -80,6 +81,7 @@ app.include_router(telemetry_router)
 app.include_router(telemetry_report_router)
 app.include_router(tasks_router)
 app.include_router(inventory_router)
+app.include_router(sales_forecast_router)
 
 
 def _sanitize_non_finite(value: object) -> object:

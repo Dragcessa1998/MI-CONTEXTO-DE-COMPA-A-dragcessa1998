@@ -46,6 +46,21 @@ class ReviewDecision(BaseModel):
     comments: str = Field(default="", max_length=2000)
 
 
+@router.get("/months")
+def list_months(
+    runtime: Runtime, _user: Annotated[UserRecord, Depends(require_roles(UserRole.MANAGER, UserRole.ADMIN))],
+) -> list[dict[str, str]]:
+    """Meses con datos y situación de su cierre; no expone cifras."""
+    months = []
+    for path in sorted((p for p in runtime.data_root.iterdir() if p.is_dir()), reverse=True):
+        try:
+            state = runtime.get(f"close-{path.name}")["status"] or "running"
+        except KeyError:
+            state = "not_started"
+        months.append({"month": path.name, "run_id": f"close-{path.name}", "status": state})
+    return months
+
+
 @router.post("/{month}/run", status_code=status.HTTP_202_ACCEPTED)
 def run_close(month: str, tasks: BackgroundTasks, runtime: Runtime, _user: Reviewer) -> dict[str, str]:
     if month not in {path.name for path in runtime.data_root.iterdir() if path.is_dir()}:

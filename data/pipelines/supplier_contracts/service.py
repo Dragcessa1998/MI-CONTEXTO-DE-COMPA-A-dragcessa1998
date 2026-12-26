@@ -154,6 +154,11 @@ class SupplierDesk:
             raise KeyError("Comunicación no encontrada")
         return dict(values)
 
+    def list_communications(self) -> list[dict[str, Any]]:
+        """Las más recientes primero, para que cada aprobador encuentre lo que le espera."""
+        drafted = [event["run_id"] for event in self.ops.audit_events() if event["action"] == "communication_drafted"]
+        return [self.get(cid) for cid in reversed(drafted)]
+
     def decide(self, cid: str, email: str, decision: Literal["approve", "reject"], comments: str = "") -> dict[str, Any]:
         with self._lock:
             state = self.get(cid)

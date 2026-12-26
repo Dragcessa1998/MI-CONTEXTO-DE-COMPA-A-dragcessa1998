@@ -68,6 +68,11 @@ class Decision(BaseModel):
     comments: str = Field(default="", max_length=1000)
 
 
+@router.get("/suppliers")
+def list_suppliers(desk: Desk, _user: User) -> list[dict[str, str]]:
+    return [{"id": supplier.id, "name": supplier.name} for supplier in desk.catalog.suppliers.values()]
+
+
 @router.post("/ask")
 def ask(payload: Question, desk: Desk, _user: User) -> dict[str, Any]:
     return desk.ask(payload.question)
@@ -82,6 +87,11 @@ def run_alerts(tasks: BackgroundTasks, desk: Desk, _user: User) -> dict[str, str
 @router.get("/alerts")
 def list_alerts(desk: Desk, _user: User) -> list[dict[str, Any]]:
     return desk.ops.outbox("alerts")
+
+
+@router.get("/communications")
+def list_communications(desk: Desk, _user: User) -> list[dict[str, Any]]:
+    return desk.list_communications()
 
 
 @router.post("/communications", status_code=status.HTTP_201_CREATED)

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 from fastapi import HTTPException
-from jose import jwt
+import jwt
 from tinydb import Query
 
 import database

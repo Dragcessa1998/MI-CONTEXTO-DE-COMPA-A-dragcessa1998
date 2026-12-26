@@ -31,7 +31,7 @@ export default function BackofficeShell({ children }: { children: React.ReactNod
 
   return (
     <div className="flex min-h-screen">
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-slate-900 text-slate-200 md:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-slate-900 text-slate-200 md:flex">
         <div className="flex items-center gap-2 px-5 py-4">
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-600 text-lg font-black text-white">N</span>
           <div className="leading-tight">
@@ -39,7 +39,7 @@ export default function BackofficeShell({ children }: { children: React.ReactNod
             <span className="block text-xs text-slate-400">Backoffice</span>
           </div>
         </div>
-        <nav className="mt-2 flex-1 px-3" aria-label="Navegación del backoffice">
+        <nav className="mt-2 flex-1 overflow-y-auto px-3" aria-label="Navegación del backoffice">
           <NavLinks />
         </nav>
         <p className="px-5 py-4 text-xs text-slate-500">{user.email}</p>
@@ -48,6 +48,10 @@ export default function BackofficeShell({ children }: { children: React.ReactNod
         <header className="border-b border-slate-200 bg-white px-6 py-3">
           <h1 className="text-sm font-semibold text-slate-500">Backoffice de Nexova</h1>
         </header>
+        <details key={pathname} className="bg-slate-900 px-4 py-3 text-slate-200 md:hidden">
+          <summary className="cursor-pointer text-sm font-semibold">Menú</summary>
+          <nav className="mt-3" aria-label="Navegación móvil"><NavLinks /></nav>
+        </details>
         <main className="flex-1 p-6">{children}</main>
       </div>
     </div>
