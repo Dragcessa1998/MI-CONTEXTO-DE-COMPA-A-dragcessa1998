@@ -63,3 +63,5 @@
 - _Ya hecho por el agente:_ `main` unificado con el proyecto completo (Hitos 0-5 + integración + vista de procesos); no es necesario mergear los PRs salvo que la plataforma lo pida.
 
 Relacionado: [[projectbrief]] · [[techContext]]
+
+- **Agente de incorporaciones (26/12/2026)** ✅ en código y pruebas — `data/pipelines/onboarding`, API `/api/onboarding`, vista `/onboarding` del backoffice y cron. Grafo de ocho etapas con reanudación, comprobaciones, aprobaciones y accesos bloqueados sin las etapas 2 y 7. Pendiente: correo real y prueba con un modelo real. Ver `docs/agent/onboarding/README.md`.
