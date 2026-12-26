@@ -29,6 +29,7 @@ del curso: la web pública, la lógica de negocio, el panel interno y las APIs.
 | RFP Partes 1–3 + SSE/WebSocket | Ingesta, HITL, streaming y soporte en tiempo real | ✅ |
 | Secure AI Applications — NIST | Guardrails, trazabilidad, tests y reporte de riesgo | ✅ |
 | Secure AI Applications — OWASP | 30 evaluaciones, remediación e IaC de hardening | ✅ código/IaC · host pendiente |
+| Sales Forecasting with Regression | Random Forest + evaluación temporal + rango P10–P90 | ✅ |
 
 Extras construidos sobre la base: **`services/talent-api`** (API de talento en Express/TS),
 la **integración en vivo** del backoffice con esa API y la **vista de procesos** (pipeline).
@@ -84,6 +85,24 @@ La **lógica de negocio** (tipos, scoring, validaciones) vive una sola vez en `s
 ## Quick start
 
 Para el baseline integrado, usa Compose con un secreto JWT de al menos 32 caracteres. Las APIs y Qdrant permanecen en la red interna y sólo las UIs se enlazan a loopback:
+
+### Previsión mensual de ingresos
+
+El experimento usa exclusivamente el dataset oficial de Nexova, conserva los
+primeros ocho años para entrenamiento y los dos últimos para prueba, y genera
+modelo, métricas, predicciones y gráfico reproducibles en `data/eval/`:
+
+```bash
+uv sync --group dev
+uv run python scripts/train_sales_forecast.py
+uv run pytest -q
+```
+
+Se eligió Random Forest frente a XGBoost por el tamaño reducido (96 meses de
+entrenamiento), la explicabilidad para Finanzas y la posibilidad de mostrar la
+variabilidad entre árboles. La semilla es fija (`42`). La métrica operativa
+principal es RMSE en USD; MSE, PSI, Gini normalizado y el `K2 score` solicitado
+(definido explícitamente como R²) también se publican.
 
 ```bash
 cp .env.example .env
