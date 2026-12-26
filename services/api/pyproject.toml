@@ -28,16 +28,20 @@ dependencies = [
     "nexova-telemetry",
     "celery[redis]>=5.5,<6",
     "flower>=2.0,<3",
+    "psycopg2-binary>=2.9",
+    "sqlmodel>=0.0.24",
 ]
 
 [dependency-groups]
 dev = [
     "httpx>=0.27,<1",
     "pytest>=9.0.3,<10",
+    "pytest-cov>=6,<7",
 ]
 
 [project.scripts]
 seed = "seed:main"
+seed-inventory = "inventory_seed:main"
 
 [tool.uv.sources]
 nexova-shared = { path = "../../packages/shared", editable = true }
@@ -50,7 +54,17 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["main", "models", "database", "seed", "rfp_repository", "rate_limit", "app_security"]
+py-modules = ["main", "models", "database", "seed", "rfp_repository", "rate_limit", "app_security", "ttl_cache", "inventory_models", "schemas", "inventory_seed"]
 packages = ["agent", "routes"]
-py-modules = ["main", "models", "database", "seed", "ttl_cache"]
-packages = ["routes"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["auth_service", "security", "routes.auth", "routes.users"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

@@ -37,6 +37,10 @@
   `packages/shared/nexova_shared/incident_analysis.py`; tanto `analyze.py` como
   FastAPI importan esa fuente única. El último resumen exportable se mantiene en
   memoria y nunca contiene PII de filas individuales.
+- **Persistencia Hito ORM:** identidad/autenticación permanece en TinyDB;
+  inventario usa SQLModel sobre `DATABASE_URL` (Supabase PostgreSQL en producción,
+  SQLite local como fallback). El engine se comparte y cada petición recibe una
+  sesión independiente mediante `Depends(get_db)`.
 - **Web pública** → `uis/website`; **lógica interna/dashboards** → `uis/backoffice`, con **layouts separados**.
 - **Config por entorno:** variables vía `.env.local` (NO se commitea); cada app incluye `.env.example`.
 - **Despliegue reproducible endurecido:** Docker Compose construye website+backoffice, FastAPI, Talent API y Qdrant; Next actúa como proxy same-origin. Sólo las UIs se enlazan a loopback para el reverse proxy; APIs/Qdrant quedan en la red interna. Las imágenes arrancan producción sin reload y como `nexova`/`node`, nunca root.
@@ -70,6 +74,8 @@
 - **Hito 4** (`uis/website`, `uis/backoffice`): migración de la web a Next.js + app interna que **importa** la lógica del Hito 2.
 - **Sales forecasting** (`scripts/train_sales_forecast.py`): Random Forest con
   corte temporal 8/2 años, semilla 42 y artefactos reproducibles en `data/eval`.
+- **Hito ORM de inventario** (`services/api`): `Asset`, `AssetEntry` y `AssetExit`,
+  rutas `/inventory`, stock derivado y trazabilidad por UUID TinyDB.
 
 ## Convenciones
 

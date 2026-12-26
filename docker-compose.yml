@@ -31,7 +31,6 @@ services:
     environment:
       JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET in the root .env file}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES}
-<<<<<<< HEAD
       OPENAI_API_KEY: ${OPENAI_API_KEY:?Define OPENAI_API_KEY in the root .env file}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
@@ -41,20 +40,11 @@ services:
       APP_ENV: ${APP_ENV:-production}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3001,http://127.0.0.1:3001}
       TRUSTED_HOSTS: ${TRUSTED_HOSTS:-localhost,127.0.0.1,backend,testserver}
-    volumes:
-      - platform_data:/workspace/data
-    depends_on:
-      qdrant:
-        condition: service_started
-=======
       REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
       TASK_DLQ_DB: /var/lib/nexova/task_failures.sqlite3
-    ports:
-      - "${BACKEND_PORT}:8000"
     volumes:
       - platform_data:/workspace/data
       - task_data:/var/lib/nexova
->>>>>>> origin/project/28-message-queues
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
       interval: 5s
@@ -64,6 +54,8 @@ services:
     depends_on:
       redis:
         condition: service_healthy
+      qdrant:
+        condition: service_started
     networks:
       - nexova-dev
 
@@ -74,7 +66,7 @@ services:
       REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
       TASK_DLQ_DB: /var/lib/nexova/task_failures.sqlite3
     volumes:
-      - reporting_data:/workspace/data/eval
+      - platform_data:/workspace/data
       - task_data:/var/lib/nexova
     depends_on:
       redis:
@@ -100,8 +92,6 @@ services:
   redis:
     image: redis:7-alpine
     command: ["redis-server", "--maxmemory-policy", "noeviction"]
-    ports:
-      - "6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 3s
@@ -140,12 +130,6 @@ networks:
     name: nexova-dev
 
 volumes:
-<<<<<<< HEAD
   platform_data:
   qdrant_data:
-=======
-  website_node_modules:
-  backoffice_node_modules:
-  reporting_data:
   task_data:
->>>>>>> origin/project/28-message-queues

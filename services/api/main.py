@@ -13,6 +13,7 @@ Arranque:
 
 import math
 import os
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
@@ -20,7 +21,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app_security import install_security_middleware
-from database import suppliers_table
+from database import create_inventory_schema, suppliers_table
 from routes.agent import router as agent_router
 from models import HealthResponse
 from routes.auth import router as auth_router
@@ -29,6 +30,7 @@ from routes.financial_close import router as financial_close_router
 from routes.incidents import router as incidents_router
 from routes.knowledge import router as knowledge_router
 from routes.onboarding import router as onboarding_router
+from routes.inventory import router as inventory_router
 from routes.profiles import router as profiles_router
 from routes.rfps import router as rfps_router
 from routes.supplier_contracts import router as supplier_contracts_router
@@ -40,10 +42,20 @@ from routes.tasks import router as tasks_router
 from routes.users import router as users_router
 
 is_production = os.getenv("APP_ENV") == "production"
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Inicializa las tablas de negocio sin mezclar usuarios TinyDB en Postgres."""
+    create_inventory_schema()
+    yield
+
+
 app = FastAPI(
     title="Nexova — Operations Platform API",
-    description="Auth, proveedores e incidentes operativos centralizados sobre FastAPI y TinyDB.",
-    version="3.0.0",
+    description="Identidad TinyDB e inventario SQLModel, además de proveedores, incidentes, RFP y agentes.",
+    version="4.0.0",
+    lifespan=lifespan,
     docs_url=None if is_production else "/docs",
     redoc_url=None if is_production else "/redoc",
     openapi_url=None if is_production else "/openapi.json",
@@ -67,6 +79,7 @@ app.include_router(reporting_router)
 app.include_router(telemetry_router)
 app.include_router(telemetry_report_router)
 app.include_router(tasks_router)
+app.include_router(inventory_router)
 
 
 def _sanitize_non_finite(value: object) -> object:

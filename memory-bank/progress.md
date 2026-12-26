@@ -81,6 +81,12 @@
 ## Próximos pasos previstos
 
 - Track oficial Python/FastAPI restante: **#22-24 Autenticación** (JWT sobre la Supplier API → flujos frontend → reset de contraseña) · **#27 Architecture Proposal**.
+- **Hito ORM — Backend Inventory Management (14/08/2026)** ✅ local — nueva rama `project/09-inventory-orm`; doble persistencia deliberada: usuarios/JWT en TinyDB e inventario en SQLModel con `DATABASE_URL` para Supabase y SQLite local de respaldo. Modelos Nexova exactos (`Asset`, `AssetEntry`, `AssetExit`), seis rutas bajo `/inventory`, stock siempre derivado por activo/oficina, rechazo 400 antes de sobregiro, validación allocation/consumption, UUID TinyDB en cada orden, carga anticipada para evitar N+1 y seeder idempotente 6/4/3. Suite acumulada: **80 pruebas**. Pendiente únicamente validar contra una instancia Supabase personal y publicar/abrir PR con autorización.
+- **Hito ORM — Backoffice Inventory Management (14/08/2026)** ✅ local — autenticación JWT común y redirección global a `/login`; cliente tipado único `src/lib/inventory.ts` con Bearer y errores seguros; cuatro rutas para productos, entradas, salidas e historial. La salida muestra stock reactivo, advierte y deshabilita cuando produciría saldo negativo, y conserva inline el 400 del backend para condiciones de carrera. Validado con `tsc`, **9 pruebas Jest**, build de producción de **13 páginas** y recorrido real en navegador: alta de usuario, redirección protegida, catálogo 6 activos, entrada +3, alerta 4>3, salida válida -2, historial 9 movimientos y alta de activo. Pendiente únicamente publicar una URL accesible con autorización.
+
+## Próximos pasos previstos
+
+- Track oficial Python/FastAPI: validar la conexión real de Supabase cuando haya credenciales personales y continuar con el siguiente módulo del syllabus.
 - Posible mejora pendiente: conectar también el **tracker standalone** (app del Hito 3) a la API real (el backoffice ya tiene su propia vista de pipeline en `/processes`).
 
 ## Tareas del usuario pendientes (no automatizables por el agente)
