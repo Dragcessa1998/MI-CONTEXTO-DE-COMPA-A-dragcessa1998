@@ -29,6 +29,11 @@ data/checkpoints/
 data/final/rfps/
 data/agent_memory.sqlite3*
 results.csv
+*.sqlite3
+data/eval/pipeline_runs.local.json
+data/eval/pipeline_run_inputs.local.json
+data/eval/weekly_office_program_performance.local.json
+data/eval/weekly_performance.*.json
 
 # Variables de entorno
 .env

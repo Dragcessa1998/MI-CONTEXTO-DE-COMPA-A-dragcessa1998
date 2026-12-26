@@ -32,7 +32,11 @@ from routes.onboarding import router as onboarding_router
 from routes.profiles import router as profiles_router
 from routes.rfps import router as rfps_router
 from routes.supplier_contracts import router as supplier_contracts_router
+from reporting.routes import router as reporting_router
 from routes.suppliers import router as suppliers_router
+from routes.telemetry import router as telemetry_router
+from routes.telemetry_report import router as telemetry_report_router
+from routes.tasks import router as tasks_router
 from routes.users import router as users_router
 
 is_production = os.getenv("APP_ENV") == "production"
@@ -59,6 +63,10 @@ app.include_router(rfps_router)
 app.include_router(financial_close_router)
 app.include_router(supplier_contracts_router)
 app.include_router(onboarding_router)
+app.include_router(reporting_router)
+app.include_router(telemetry_router)
+app.include_router(telemetry_report_router)
+app.include_router(tasks_router)
 
 
 def _sanitize_non_finite(value: object) -> object:

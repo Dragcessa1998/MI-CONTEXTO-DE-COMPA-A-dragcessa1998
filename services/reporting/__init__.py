@@ -1,1 +1,5 @@
-"""Pipeline y futuras rutas de reporting, separados de telemetría."""
+"""FastAPI integration for Nexova business reporting."""
+
+from .routes import router
+
+__all__ = ["router"]

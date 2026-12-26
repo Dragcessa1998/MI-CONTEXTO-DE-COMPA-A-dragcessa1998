@@ -12,6 +12,8 @@ const NAV = [
   { label: "RFPs", href: "/rfps" },
   { label: "Incorporaciones", href: "/onboarding" },
   { label: "Analizar CSV", href: "/incident-analysis" },
+  { label: "Reporting", href: "/reporting" },
+  { label: "Telemetría", href: "/telemetry" },
 ];
 
 /** Enlaces de la barra lateral con resaltado de la ruta activa. */

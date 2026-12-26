@@ -31,6 +31,7 @@ del curso: la web pública, la lógica de negocio, el panel interno y las APIs.
 | Secure AI Applications — OWASP | 30 evaluaciones, remediación e IaC de hardening | ✅ código/IaC · host pendiente |
 | Sales Forecasting with Regression | Random Forest + evaluación temporal + rango P10–P90 | ✅ |
 | Company Incident File Analyzer | CLI + API multipart + página `/incident-analysis` | ✅ |
+| Data Pipeline Enhancement (Part 3) | Subflows Prefect + pruebas aisladas + `/reporting` | ✅ |
 
 Extras construidos sobre la base: **`services/talent-api`** (API de talento en Express/TS),
 la **integración en vivo** del backoffice con esa API y la **vista de procesos** (pipeline).
@@ -51,6 +52,7 @@ la **integración en vivo** del backoffice con esa API y la **vista de procesos*
    │  · /processes   (pipeline)   │ ───────────────────────▶ ├─────────────────────────┤
    │  · /suppliers   (directorio) │   /candidates /reports   │ services/talent-api      │
    │  · /incident-analysis (CSV)  │                          │                         │
+   │  · /reporting   (KPI semana) │                          │                         │
    └──────────────────────────────┘                          │ Express + TS       :4000 │
                   :3000                                       └────────────┬────────────┘
                                                                            │ import @logic
@@ -74,6 +76,7 @@ La **lógica de negocio** (tipos, scoring, validaciones) vive una sola vez en `s
 | `src/` | Lógica de negocio compartida en TypeScript (Hito 2): tipos de dominio, motor de scoring, búsquedas, validaciones, datos de ejemplo. **Fuente única**, se importa vía `@logic`. |
 | `uis/website/` | Web pública de Nexova en Next.js (Hito 4). |
 | `uis/backoffice/` | Panel interno (Next.js): KPIs/ranking, pipeline, proveedores y analizador CSV de incidentes. Consume las APIs en vivo. |
+| `uis/backoffice/` | Panel interno (Next.js): KPIs/ranking, procesos, proveedores y reporting semanal. Consume las APIs en vivo. |
 | `uis/talent-pipeline-tracker/` | Tracker de candidatos (Hito 3) sobre la API del curso. |
 | `services/api/` | API operativa en FastAPI: proveedores, autenticación, incidentes y análisis/exportación CSV. |
 | `services/talent-api/` | API de talento (candidatos/vacantes/procesos/reportes) en Express + TS. |

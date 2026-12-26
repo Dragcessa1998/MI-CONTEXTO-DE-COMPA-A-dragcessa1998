@@ -38,6 +38,13 @@ def isolated_database(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30")
     clear_supplier_list_cache()
     clear_incident_summary_cache()
+    monkeypatch.setenv("PIPELINE_BACKEND", "local")
+    monkeypatch.setenv(
+        "PIPELINE_LOCAL_SOURCE",
+        str(REPO_ROOT / "data" / "raw" / "telemetry_events.sample.json"),
+    )
+    monkeypatch.setenv("PIPELINE_STATE_DIR", str(tmp_path / "pipeline-state"))
+    monkeypatch.setenv("PREFECT_HOME", str(tmp_path / "prefect-home"))
 
     yield
 
